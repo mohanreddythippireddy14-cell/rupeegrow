@@ -2259,7 +2259,8 @@ function updateSIP(){
   const inf = getV('inflation') / 100;
   const m = sipAmt;
   const useStepup = document.getElementById('stepup-toggle').checked;
-  const supPct = parseFloat(document.getElementById('v-stepup').value) || 10;
+  const parsedStepup = parseFloat(document.getElementById('v-stepup').value);
+  const supPct = Number.isNaN(parsedStepup) ? 10 : parsedStepup;
 
   // live-sync the rate note whenever SIP updates
   updateSIPRateNote();
@@ -2424,7 +2425,8 @@ function calcGoal(){
   const target=parseV(document.getElementById('goal-target').value);
   const yrs=Math.round(parseV(document.getElementById('goal-years').value))||15;
   const rate=parseV(document.getElementById('goal-rate').value)/100||0.12;
-  const stepup=parseV(document.getElementById('goal-stepup').value)/100||0.10;
+  const parsedStepup=parseFloat(String(document.getElementById('goal-stepup').value).replace(/,/g,'').replace(/[^0-9.]/g,''));
+  const stepup=(Number.isNaN(parsedStepup)?10:parsedStepup)/100;
   if(!target||!yrs||!rate)return;
 
   // monthly SIP needed (without step-up)
